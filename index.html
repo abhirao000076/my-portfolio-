@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abhishek Rao — Portfolio</title>
+    <meta name="description" content="Portfolio of Abhishek Rao — projects, skills, and contact." />
+    <meta name="theme-color" content="#0ea5e9" />
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Abhishek Rao — Portfolio" />
+    <meta property="og:description" content="Projects, skills, and contact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/profile.png" />
+
+    <style>
+        /* ===== CSS RESET (trimmed) ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+            height: auto
+        }
+
+        input,
+        button,
+        textarea,
+        select {
+            font: inherit
+        }
+
+        /* ===== THEME ===== */
+        :root {
+            --bg: #0b1220;
+            /* dark bg */
+            --muted: #0f1a2b;
+            /* card bg */
+            --text: #e5f0ff;
+            /* primary text */
+            --sub: #9fb5d1;
+            /* secondary text */
+            --brand: #0ea5e9;
+            /* accent */
+            --brand-2: #22d3ee;
+            /* accent alt */
+            --ring: rgba(14, 165, 233, .35);
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+
+        .light {
+            --bg: #f7fafc;
+            --muted: #ffffff;
+            --text: #0b1220;
+            --sub: #475569;
+            --brand: #0ea5e9;
+            --brand-2: #0891b2;
+            --ring: rgba(14, 165, 233, .25);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            max-width: 1100px;
+            margin-inline: auto;
+            padding: 24px;
+        }
+
+        /* ===== NAV ===== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(160%) blur(8px);
+            background: color-mix(in hsl, var(--bg) 85%, transparent);
+            border-bottom: 1px solid color-mix(in hsl, var(--text) 10%, transparent)
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: .3px
+        }
+
+        .brand .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 0 0 6px var(--ring)
+        }
+
+        .links {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        .links a {
+            opacity: .9
+        }
+
+        .links a:hover {
+            opacity: 1
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: white;
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer
+        }
+
+        .ghost {
+            background: transparent;
+            border: 1px solid color-mix(in hsl, var(--text) 12%, transparent);
+            color: var(--text)
+        }
+
+        .menu {
+            display: none
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 72px 24px 32px
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 28px;
+            align-items: center
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border: 1px solid color-mix(in hsl, var(--text) 12%, transparent);
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--sub)
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            line-height: 1.05;
+            margin: 16px 0
+        }
+
+        .lead {
+            font-size: clamp(16px, 2.5vw, 18px);
+            color: var(--sub);
+            max-width: 60ch
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap
+        }
+
+        .hero-card {
+            background: radial-gradient(1200px 300px at -10% -10%, color-mix(in hsl, var(--brand) 25%, transparent) 0%, transparent 50%), var(--muted);
+            border: 1px solid color-mix(in hsl, var(--text) 10%, transparent);
+            padding: 18px;
+            border-radius: 18px
+        }
+
+        .hero-img {
+            aspect-ratio: 1/1;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid color-mix(in hsl, var(--text) 10%, transparent)
+        }
+
+        /* ===== SECTION BASE ===== */
+        section {
+            padding: 48px 24px
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 18px
+        }
+
+        .section-head h2 {
+            font-size: clamp(22px, 3.2vw, 28px);
+            margin: 0
+        }
+
+        .muted {
+            color: var(--sub)
+        }
+
+        /* ===== SKILLS ===== */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: color-mix(in hsl, var(--text) 8%, transparent);
+            border: 1px solid color-mix(in hsl, var(--text) 14%, transparent);
+            color: var(--text);
+            font-size: 14px
+        }
+
+        /* ===== PROJECTS ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .card {
+            background: var(--muted);
+            border: 1px solid color-mix(in hsl, var(--text) 10%, transparent);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s ease, box-shadow .2s ease
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow)
+        }
+
+        .card img {
+            aspect-ratio: 16/9;
+            object-fit: cover
+        }
+
+        .card .p {
+            padding: 16px
+        }
+
+        .card h3 {
+            margin: 0 0 6px
+        }
+
+        .tagrow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in hsl, var(--text) 15%, transparent);
+            color: var(--sub)
+        }
+
+        .card .actions {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            padding: 14px 16px;
+            border-top: 1px solid color-mix(in hsl, var(--text) 10%, transparent)
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            border-left: 2px dashed color-mix(in hsl, var(--text) 20%, transparent);
+            margin-left: 10px;
+            padding-left: 18px;
+            display: grid;
+            gap: 16px
+        }
+
+        .t-item {
+            position: relative
+        }
+
+        .t-item::before {
+            content: "";
+            position: absolute;
+            left: -22px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 0 0 6px var(--ring)
+        }
+
+        .t-title {
+            margin: 0
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        .field {
+            display: grid;
+            gap: 8px
+        }
+
+        .input,
+        textarea {
+            background: var(--muted);
+            color: var(--text);
+            border: 1px solid color-mix(in hsl, var(--text) 12%, transparent);
+            border-radius: 14px;
+            padding: 12px 14px
+        }
+
+        textarea {
+            min-height: 120px
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 1px solid color-mix(in hsl, var(--text) 10%, transparent);
+            padding: 28px 24px;
+            color: var(--sub)
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .contact {
+                grid-template-columns: 1fr
+            }
+
+            .links {
+                display: none
+            }
+
+            .menu {
+                display: inline-flex
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="nav-inner container">
+            <a class="brand" href="#home" aria-label="Home">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Abhishek Rao</span>
+            </a>
+            <div class="links" role="navigation" aria-label="Primary">
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+                <a class="ghost btn" href="assets/Abhishek Kumar CV.docx" download>Download CV</a>
+                <button id="themeBtn" class="ghost btn" aria-label="Toggle theme">Toggle theme</button>
+            </div>
+            <button class="menu ghost btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="drawer" hidden
+        style="position:fixed; inset:60px 16px auto; background:var(--muted); border:1px solid color-mix(in hsl, var(--text) 10%, transparent); border-radius:16px; padding:12px; z-index:60;">
+        <div style="display:flex; flex-direction:column; gap:10px">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <a class="ghost btn" href="assets/Abhishek Kumar CV.docx" download>Download CV</a>
+            <button id="themeBtnM" class="ghost btn">Toggle theme</button>
+        </div>
+    </div>
+
+    <header id="home" class="hero container">
+        <div class="hero-grid">
+            <div>
+                <span class="kicker">Frontend Developer</span>
+                <h1>Building clean web experiences with HTML, CSS & JavaScript.</h1>
+                <p class="lead">I'm Abhishek Rao, a BCA student crafting fast, accessible websites. I love turning ideas
+                    into polished UIs and shipping practical projects.</p>
+                <div class="cta">
+                    <a class="btn" href="#projects">See Projects</a>
+                    <a class="ghost btn" href="mailto:abhishekrao7696@gmail.com">Email Me</a>
+                    <a class="ghost btn" href="https://github.com/abhishekrao000076" target="_blank"
+                        rel="noreferrer">GitHub</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <img class="hero-img" src="assets/profile.png" alt="Abhishek Rao portrait" />
+                <div class="muted" style="margin-top:10px">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="projects" class="container">
+        <div class="section-head">
+            <h2>Featured Projects</h2>
+            <p class="muted">Hand-picked work I'm proud of.</p>
+        </div>
+
+        <div class="grid" id="projectGrid">
+            <!-- Project Card -->
+            <article class="card">
+                <img src="assets/tr.jpg" alt="Screenshot of Trivina e-commerce site" />
+                <div class="p">
+                    <h3>Trivina — Oversized Tees Store</h3>
+                    <p class="muted">A fully responsive storefront built with HTML/CSS/JS. Focus on conversions, speed,
+                        and clean UI.</p>
+                    <div class="tagrow">
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a class="ghost btn" href="https://shivaayyuu.github.io/trivina/" target="_blank"
+                        rel="noreferrer">Live</a>
+                    <a class="ghost btn" href="https://github.com/shivaayyuu/trivina" target="_blank"
+                        rel="noreferrer">Code</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="assets/Suraksha Go.png" alt="Project screenshot" />
+                <div class="p">
+                    <h3>Suraksha Go — Safety-first Super App (Concept)</h3>
+                    <p class="muted">Design exploration for a multi-service platform with women's safety features
+                        baked-in.</p>
+                    <div class="tagrow">
+                        <span class="tag">Prototype</span><span class="tag">UI</span><span class="tag">Safety</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a class="ghost btn" href="#" aria-disabled="true">Case Study (soon)</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="assets/port.jpg" alt="Project screenshot" />
+                <div class="p">
+                    <h3>Personal Portfolio (this site)</h3>
+                    <p class="muted">No frameworks. Just accessible, fast, and minimal code you can maintain easily.</p>
+                    <div class="tagrow">
+                        <span class="tag">Vanilla JS</span><span class="tag">Accessibility</span><span
+                            class="tag">SEO</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a class="ghost btn" href="#home">Top</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="skills" class="container">
+        <div class="section-head">
+            <h2>Skills</h2>
+            <p class="muted">Core tools I use regularly.</p>
+        </div>
+        <div class="chips">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Responsive Design</span>
+            <span class="chip">Git & GitHub</span>
+            <span class="chip">SEO Basics</span>
+            <span class="chip">Canva / Figma</span>
+        </div>
+    </section>
+
+    <section id="experience" class="container">
+        <div class="section-head">
+            <h2>Experience & Education</h2>
+            <p class="muted">What I've been up to.</p>
+        </div>
+        <div class="timeline">
+            <div class="t-item">
+                <h3 class="t-title">Associate — Theobroma</h3>
+                <p class="muted">2024 — Present · Operations & customer service.</p>
+            </div>
+            <div class="t-item">
+                <h3 class="t-title">BCA — GGNIMT</h3>
+                <p class="muted">2022 — 2025 · Coursework in Web Dev, Java, Android.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="section-head">
+            <h2>Contact</h2>
+            <p class="muted">Have a project or idea? Let's talk.</p>
+        </div>
+
+        <form class="contact" id="contactForm">
+            <div class="field">
+                <label for="name">Your name</label>
+                <input class="input" id="name" name="name" type="text" placeholder="name" required />
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" placeholder="Email" required />
+            </div>
+            <div class="field" style="grid-column:1/-1">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Hello…" required></textarea>
+            </div>
+            <div style="display:flex; gap:10px; grid-column:1/-1">
+                <button class="btn" type="submit">Send</button>
+                <button class="ghost btn" type="reset">Reset</button>
+            </div>
+            <p id="formStatus" class="muted" style="grid-column:1/-1"></p>
+        </form>
+    </section>
+
+    <footer class="container">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap">
+            <p>© <span id="year"></span> Abhishek Rao. All rights reserved.</p>
+            <div style="display:flex; gap:12px; align-items:center">
+                <a href="https://github.com/abhirao000076" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://x.com/abhi_rao17" target="_blank" rel="noreferrer">X (Twitter)</a>
+                <a href="https://www.linkedin.com/in/abhishek-rao17" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== Util: Smooth scroll (native) =====
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const href = a.getAttribute('href');
+                if (href.length > 1) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                    drawer.hidden = true; menuBtn.setAttribute('aria-expanded', 'false')
+                }
+            })
+        })
+
+        // ===== Theme toggle (persist) =====
+        const themeBtn = document.getElementById('themeBtn');
+        const themeBtnM = document.getElementById('themeBtnM');
+        const applyTheme = (t) => {
+            if (t === 'light') document.documentElement.classList.add('light');
+            else document.documentElement.classList.remove('light');
+            localStorage.setItem('theme', t);
+        }
+        const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        applyTheme(saved);
+        themeBtn?.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light'))
+        themeBtnM?.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light'))
+
+        // ===== Mobile menu =====
+        const menuBtn = document.getElementById('menuBtn');
+        const drawer = document.getElementById('drawer');
+        menuBtn.addEventListener('click', () => {
+            const open = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', String(!open));
+            drawer.hidden = open;
+        })
+
+        // ===== Contact form (no backend) =====
+        const form = document.getElementById('contactForm');
+        const statusEl = document.getElementById('formStatus');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(form));
+            // Option A: open mail client
+            const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
+            window.location.href = `mailto:hello@example.com?subject=Portfolio%20Inquiry&body=${body}`;
+            statusEl.textContent = 'Opening your mail app… If nothing happens, email me at hello@example.com';
+            // Option B (later): integrate EmailJS or a simple serverless function
+        })
+
+        // Year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Schema.org JSON-LD (basic Person) -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhishek Rao",
+    "url": "https://your-username.github.io/",
+    "sameAs": [
+      "https://x.com/abhi_rao_17",
+      "https://github.com/yourusername",
+      "https://www.linkedin.com/in/yourusername"
+    ],
+    "jobTitle": "Frontend Developer",
+    "affiliation": "GGNIMT",
+    "worksFor": {"@type":"Organization","name":"Theobroma"}
+  }
+  </script>
+</body>
+
+</html>
